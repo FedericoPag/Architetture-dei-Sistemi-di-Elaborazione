@@ -37,7 +37,7 @@
     v7: .space 512
 .text
 main: 
-    daddi R1, R0, 64     # R1: const condition of for cycle 
+    daddi R1, R0, 512     # R1: const condition of for cycle 
     dadd R7, R0, R0      # R7: index of for cycle
     loop:
     l.d f2, v1(R7)       # f2: (R7+1)-th value of v1
@@ -57,7 +57,7 @@ main:
     s.d f9, v6(R7)
     s.d f10, v7(R7)
 
-    daddi R7, R7, 1
+    daddi R7, R7, 8
     bne R7, R1, loop
     nop
 
