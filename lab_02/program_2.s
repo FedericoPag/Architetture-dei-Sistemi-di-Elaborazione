@@ -25,10 +25,10 @@ main:
     s.d F1, y(R0)
     ld R6, y(R0)            # R6: y double value
     dsll R6, R6, 31
-    daddi R1, R0, 0x7FF     # R7: constant it needs to be different
+    daddi R1, R0, 0x7FF     # R1: constant it needs to be different
     dsll R6, R6, 21
-    and R1, R1, R6
-    bne R1, R6, end
+    and R6, R6, R1
+    bne R6, R1, end
     ld R0, y(R0)
     end:
         HALT
