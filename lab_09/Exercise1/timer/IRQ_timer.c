@@ -24,17 +24,6 @@
 extern unsigned char led_value;					/* defined in funct_led								*/
 void TIMER0_IRQHandler (void)
 {
-	static uint8_t position = 7;
-	LED_Off(position);
-	if(position == 7)
-		position = 2;
-	else
-		position++;
-	LED_On(position);
-	/* alternatively to LED_On and LED_off try to use LED_Out */
-	//LED_Out((1<<position)|(led_value & 0x3));							
-	/* LED_Out is CRITICAL due to the shared led_value variable */
-	/* LED_Out MUST NOT BE INTERRUPTED */
 	LED_Out(0);
 	NVIC_EnableIRQ(EINT0_IRQn);
 	NVIC_EnableIRQ(EINT2_IRQn);

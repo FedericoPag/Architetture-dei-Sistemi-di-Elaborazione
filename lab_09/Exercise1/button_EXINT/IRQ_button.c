@@ -18,9 +18,11 @@ void EINT0_IRQHandler (void)	  	/* INT0														 */
 	outLen = 0, inLen = 0;
 	out = 0;
 	status = 0;
-
-	disable_timer(0);		
+	
+	disable_timer(0);
+	reset_timer(0);	
 	disable_timer(1);
+	reset_timer(1);
 	LED_Out(0);
 	
 	LPC_SC->EXTINT &= (1 << 0);     /* clear pending interrupt         */
@@ -58,7 +60,7 @@ void EINT2_IRQHandler (void)	  	/* KEY2														 */
 	vett_output[outLen] = '\0';
 		
 	NVIC_EnableIRQ(EINT0_IRQn);
-	NVIC_EnableIRQ(EINT2_IRQn);
+	NVIC_EnableIRQ(EINT1_IRQn);
 	
 	init_timer(1, 0.25*25000000);
 	enable_timer(1);
