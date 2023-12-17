@@ -68,7 +68,7 @@ void TIMER1_IRQHandler (void)
 void TIMER2_IRQHandler (void)
 {
 	intCount++;
-  LPC_TIM1->IR = 1;			/* clear interrupt flag */
+  LPC_TIM2->IR = 1;			/* clear interrupt flag */
   return;
 }
 
@@ -83,14 +83,14 @@ void TIMER2_IRQHandler (void)
 ******************************************************************************/
 void TIMER3_IRQHandler (void)
 {
-	int i, X=1000000000;
-	for (i=0; i<1000000000; i++);
+	int i=0, X=15000000;
+	for (i=0; i<X; i++);
 	
 	if (intCount<=255) LED_Out(intCount);
 	else LED_Out(255);
 	
 	intCount = 0;
-  LPC_TIM1->IR = 1;			/* clear interrupt flag */
+  LPC_TIM3->IR = 1;			/* clear interrupt flag */
   return;
 }
 /******************************************************************************

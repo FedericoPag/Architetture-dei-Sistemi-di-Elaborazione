@@ -30,8 +30,8 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
 int main (void) {
   	
 	SystemInit();  												/* System Initialization (i.e., PLL)  */
-  // LED_init();                        /* LED Initialization                 */
-  // BUTTON_init();											/* BUTTON Initialization              */
+  LED_init();                           /* LED Initialization                 */
+  BUTTON_init();						  					/* BUTTON Initialization              */
 	// init_timer(0,0x017D7840);					/* TIMER0 Initialization              */
 																				/* K = T*Fr = [s]*[Hz] = [s]*[1/s]	  */
 																				/* T = K / Fr = 0x017D7840 / 25MHz    */
@@ -39,11 +39,10 @@ int main (void) {
 																				/* T = 1s	(one second)   							*/
  //	enable_timer(0);
 	
-	//LPC_SC->PCON |= 0x1;								/* power-down	mode										*/
-	//LPC_SC->PCON &= 0xFFFFFFFFD;						
+ // LPC_SC->PCON |= 0x1;								/* power-down	mode										*/
+ // LPC_SC->PCON &= 0xFFFFFFFFD;						
 	
-	NVIC_SetPriority(TIMER2_IRQn, 1);
-	NVIC_SetPriority(TIMER3_IRQn, 2);
+	LED_Out(0);
 	
 	init_timer(2, 0.1*25000000);
 	enable_timer(2);
