@@ -104,6 +104,7 @@ void startGame(void) {
 	** turn = 1 -> Player 2's turn
 	*/
 	turn = 0;
+	n_walls = 0;
 	getAvaSquares();
 	drawPlayingInfo();
 	done = 0;
@@ -117,7 +118,7 @@ void startGame(void) {
 	playing = 1;
 	
 	// Count-Down
-	init_timer(0, 0.08*25000000);    // It has to be changed to 1*25000000
+	init_timer(0, 0.08 * 25000000);    // It has to be changed to 1*25000000
 	enable_timer(0);
 }
 	
@@ -285,6 +286,7 @@ void INT0button_handler(void) {
 }
 
 void INT1button_handler(void) {
+	if (!playing) return;
 	if (pg[turn].walls == 0) {			
 		sendAlert("No walls available, move instead", 30);
 		return;
@@ -311,6 +313,7 @@ void INT1button_handler(void) {
 	
 void INT2button_handler(void) {
 	int i;
+		if (!playing) return;
 	if (!mode) return;
 	deleteWall(tmp);
 	if (tmp.o == horizontal) tmp.o = vertical;
@@ -364,11 +367,10 @@ void drawPlayingInfo(void) {
 }
 
 void sendAlert(char *tmp, int init) {
-	init_timer(1, 2*25000000);
+	alert = 1;
 	GUI_Text(init, 282, (uint8_t *) tmp, color1, color2);
+	init_timer(1, 0.2*25000000);    // 2 * 25000000
 	enable_timer(1);
-	alert = 0;
-	drawPlayingInfo();
 }
 
 void movePlayer(direction dir) {
@@ -385,13 +387,15 @@ void movePlayer(direction dir) {
 							for (j=0; j<k; j++) 
 									if (j!=i)
 										LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, color1, color2);
+									else
+										LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, Yellow, Yellow2);
 							return;
 						}
 					}
 				}
 				else {
 					deleteWall(tmp);
-					if (tmp.c.r < 7) {
+					if (tmp.c.r < 6) {
 						tmp.c.r = tmp.c.r+1;
 						done = 2;
 					}
@@ -410,13 +414,15 @@ void movePlayer(direction dir) {
 							for (j=0; j<k; j++) 
 									if (j!=i)
 										LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, color1, color2);
+									else
+										LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, Yellow, Yellow2);
 							return;
 						}
 					}
 				}
 				else {
 					deleteWall(tmp);
-					if (tmp.c.c > 0) {
+					if (tmp.c.c > 1) {
 						tmp.c.c = tmp.c.c-1;
 						done = 2;
 					}
@@ -435,13 +441,15 @@ void movePlayer(direction dir) {
 							for (j=0; j<k; j++) 
 									if (j!=i)
 										LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, color1, color2);
+									else
+										LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, Yellow, Yellow2);
 							return;
 						}
 					}
 				}
 				else {
 					deleteWall(tmp);
-					if (tmp.c.c < 7) {
+					if (tmp.c.c < 6) {
 						tmp.c.c = tmp.c.c+1;
 						done = 2;
 					}
@@ -460,13 +468,15 @@ void movePlayer(direction dir) {
 							for (j=0; j<k; j++) 
 										if (j!=i)
 											LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, color1, color2);
+										else
+										LCD_DrawSquare(calcSquareRow(available[j].c), calcSquareCol(available[j].r), l_square, l_square, Yellow, Yellow2);
 								return;
 						}
 					}
 				}
 				else {
 					deleteWall(tmp);
-					if (tmp.c.r > 0) {
+					if (tmp.c.r > 1) {
 						tmp.c.r = tmp.c.r-1;
 						done = 2;
 					}
@@ -534,7 +544,10 @@ void drawWinPage(int winner) {
 	LCD_DrawSquare(127, 60, 20, 20, Red, Red);
 	
 	sprintf(phr, "Player %d wins!", winner);
-	GUI_Text(70, 100, (uint8_t *) phr, titleColor, colorBg);
+	if (winner == 1)
+		GUI_Text(70, 100, (uint8_t *) phr, Blue, colorBg);
+	else
+		GUI_Text(70, 100, (uint8_t *) phr, Red, colorBg);
 	
 	LCD_DrawSquare(26, 228, 20, 188, Blue, colorBg);
 	GUI_Text(30, 230, (uint8_t *) "Press INT0 key to start", Blue, colorBg);
