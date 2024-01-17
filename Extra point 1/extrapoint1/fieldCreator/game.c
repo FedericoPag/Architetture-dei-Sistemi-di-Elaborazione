@@ -32,7 +32,7 @@ volatile int mode;										// Indicates if move or insert wall
 volatile int playing=0;								// Indicates if game is started
 volatile int alert=0;									// Indicates if there is an alert message on screen
 volatile int done;										// Indicates if perform something and what
-volatile uint32_t history[50];				// Contains integer history as required
+volatile uint32_t history;						// Contains integer history as required
 /* Temporary variables */
 player px;														// player tmp
 wall tmp;															// wall tmp
@@ -118,7 +118,7 @@ void startGame(void) {
 	playing = 1;
 	
 	// Count-Down
-	init_timer(0, 0.08 * 25000000);    // It has to be changed to 1*25000000
+	init_timer(0, 0.08 * 25000000);    // It has to be changed to 0.08*25000000
 	enable_timer(0);
 }
 	
@@ -127,6 +127,7 @@ void changeTurn (void) {
 		disable_timer(0);
 		return;
 	}
+	
 	if (turn == 0) turn = 1;
 	else turn = 0;
 	countdown = 20;
@@ -150,6 +151,12 @@ void setTimerActing(void) {
 	}
 	countdown--;
 	if (countdown == -1) {
+		history = turn << 24;
+		history += 0 << 16;
+		history += mode << 16;	 
+		history += 1 << 12;
+		history += pg[turn].f.c << 8;
+		history += pg[turn].f.r;
 		deleteWall(tmp);
 		deleteAvaSquares();
 		changeTurn();
@@ -294,10 +301,9 @@ void INT1button_handler(void) {
 	if (!mode) {
 		deleteAvaSquares();
 		mode++;
-		if (done == 1) {
-			done = 0;
+		if (done == 1)
 			LCD_DrawSquare(calcSquareRow(px.f.r), calcSquareCol(px.f.c), l_square, l_square, color1, color2);
-		}		
+		done = 2;
 		tmp.c.r = 3;
 		tmp.c.c = 3;
 		tmp.o = horizontal;
@@ -369,7 +375,7 @@ void drawPlayingInfo(void) {
 void sendAlert(char *tmp, int init) {
 	alert = 1;
 	GUI_Text(init, 282, (uint8_t *) tmp, color1, color2);
-	init_timer(1, 0.2*25000000);    // 2 * 25000000
+	init_timer(1, 0.1 * 25000000);    // 0.1 * 25000000
 	enable_timer(1);
 }
 
@@ -494,12 +500,10 @@ void movePlayer(direction dir) {
 }
 
 void confirmMove(void) {
-	switch (done) {
-		
+	switch (done) {		
 		case 0:
 			sendAlert("Cannot confirm without an action", 15);
 			return;
-		
 		case 1:
 			LCD_DrawSquare(calcSquareRow(pg[turn].f.c), calcSquareCol(pg[turn].f.r), l_square, l_square, color1, color2);
 			pg[turn].f = px.f;
@@ -516,16 +520,16 @@ void confirmMove(void) {
 			break;
 	}
 	
-	history[n_moves] = turn << 24;
-	history[n_moves] += mode << 16;
+	history = turn << 24;
+	history += mode << 16;
+	history += 0 << 12;
 	if (!mode) {  
-		history[n_moves] += 0 << 8;
-		history[n_moves] += pg[turn].f.c << 4;
-		history[n_moves] += pg[turn].f.r;
+		history += pg[turn].f.c << 8;
+		history += pg[turn].f.r;
 	} else {
-		history[n_moves] += tmp.o << 8;
-		history[n_moves] += tmp.c.c << 4;
-		history[n_moves] += tmp.c.r;
+		history += tmp.o << 12;
+		history += tmp.c.c << 8;
+		history += tmp.c.r;
 	}
 	
 	n_moves++;
@@ -554,13 +558,17 @@ void drawWinPage(int winner) {
 }
 
 void checkWin(void) {
-	if (pg[0].f.r == 6)
+	if (pg[0].f.r == 6) {
+		disable_timer(1);
+		playing = 0;
 		drawWinPage(1);
-	else if (pg[1].f.r == 0) drawWinPage(2);
+	}
+	else if (pg[1].f.r == 0) {
+		disable_timer(1);
+		playing = 0;
+		drawWinPage(2);
+	}
 	else return;
-	
-	disable_timer(1);
-	playing = 0;
 }
 
 int checkWall(void) {

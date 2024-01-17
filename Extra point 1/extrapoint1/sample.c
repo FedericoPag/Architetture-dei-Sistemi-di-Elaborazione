@@ -42,7 +42,7 @@ int main(void)
 	
   LCD_Initialization();
 	
-	init_RIT(0x004C4B40);							/* 50ms */
+	init_RIT(0.002 * 25000000);									// 50ms -> t has to be changed to 0.002 * 25000000 
 	enable_RIT();
 	joystick_init();
 	
