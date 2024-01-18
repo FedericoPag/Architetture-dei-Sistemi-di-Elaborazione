@@ -15,7 +15,8 @@
 ********************************************************************************************************/
 
 #include "game.h"
-
+					 
+#define DEBUG_MODE
 
 /* graphic constants */
 const uint16_t x0 = 6;
@@ -110,7 +111,7 @@ void startGame(void) {
 	pg[1].pcolor = Red;
 	pg[1].walls = 8;
 	if (boardChoise == two && myPlayerID == 1 && gamerChoise == NPC) 
-		pg[0].choise = NPC;
+		pg[1].choise = NPC;
 	else if (boardChoise == single && gamerChoise == NPC)
 			pg[1].choise = NPC;
 	else pg[1].choise = human;
@@ -123,7 +124,7 @@ void startGame(void) {
 	turn = 0;
 	n_walls = 0;
 	if (boardChoise == single) getAvaSquares();
-	else if (myPlayerID == turn) getAvaSquares();
+	else if (myPlayerID == turn && gamerChoise == human) getAvaSquares();
 	drawPlayingInfo();
 	done = 0;
 	alert = 0;
@@ -136,7 +137,7 @@ void startGame(void) {
 	playing = 1;
 	
 	// Count-Down
-	init_timer(0, 1 * 25000000);    // It has to be changed to 1*25000000
+	init_timer(0, 0.08 * 25000000);    // It has to be changed to 1*25000000
 	if (boardChoise==single || (boardChoise==two && turn==myPlayerID))
 		enable_timer(0);
 }
@@ -155,7 +156,9 @@ void changeTurn (void) {
 	done = 0;
 	tmp.c.r = 0;
 	tmp.c.c = 0;
-	if (pg[turn].choise == human) sendAlert("Changing turn", 70);
+	#ifndef DEBUG_MODE
+	if (pg[turn].choise == human) sendAlert("Changing turn", (240-8*12)/2);
+	#endif
 	
 	if (boardChoise == two && myPlayerID == turn)
 		enable_timer(0);	
@@ -239,7 +242,7 @@ void getAvailableMoves(coordinate *available, player p) {
 			flag = 0;
 			if (i != p.f.r || j != p.f.c) {
 				if (i != -1 && j != -1 && (i==p.f.r || j==p.f.c)) {
-					if ((pg[0].f.r == i && pg[0].f.c == j) || (pg[1].f.r == i && pg[1].f.c == j)) {
+					if ((pg[0].f.r==i && pg[0].f.c==j && turn==1) || (pg[1].f.r==i && pg[1].f.c==j && turn==0)) {
 						flag = 2;
 					}
 					flag = checkGoinCrashOnWall(i, j, i, j, p, flag);
@@ -274,7 +277,7 @@ void getAvailableMoves(coordinate *available, player p) {
 						if (flag == 2) k++;
 					}
 					
-					if (flag == 1) {
+  					if (flag == 1) {
 						flag = 2;
 						p_tmp.f.r = i;
 						p_tmp.f.c = j;
@@ -282,13 +285,13 @@ void getAvailableMoves(coordinate *available, player p) {
 							if (j>0) {
 								available[k].r = i;
 								available[k].c = j-1;
-								flag = checkGoinCrashOnWall(i, j, available[k].r, available[k].c, p_tmp, flag);
+								flag = checkGoinCrashOnWall(i, j-1, available[k].r, available[k].c, p_tmp, flag);
 								if (flag == 2) k++;
 							}
 							if (j<6) {
 								available[k].r = i;
 								available[k].c = j+1;
-								flag = checkGoinCrashOnWall(i, j, available[k].r, available[k].c, p_tmp, flag);
+								flag = checkGoinCrashOnWall(i, j+1, available[k].r, available[k].c, p_tmp, flag);
 								if (flag == 2) k++;
 							} 
 						}
@@ -296,13 +299,13 @@ void getAvailableMoves(coordinate *available, player p) {
 							if (i>0) {
 								available[k].r = i-1;
 								available[k].c = j;
-								flag = checkGoinCrashOnWall(i, j, available[k].r, available[k].c, p_tmp, flag);
+								flag = checkGoinCrashOnWall(i-1, j, available[k].r, available[k].c, p_tmp, flag);
 								if (flag == 2) k++;
 							}
 							if (i<6) {
 								available[k].r = i+1;
 								available[k].c = j;
-								flag = checkGoinCrashOnWall(i, j, available[k].r, available[k].c, p_tmp, flag);
+								flag = checkGoinCrashOnWall(i+1, j, available[k].r, available[k].c, p_tmp, flag);
 								if (flag == 2) k++;
 							}
 						}
@@ -434,7 +437,7 @@ void drawPlayingInfo(void) {
 void sendAlert(char *tmp, int init) {
 	alert = 1;
 	GUI_Text(init, 282, (uint8_t *) tmp, color1, color2);
-	init_timer(1, 2 * 25000000);    // 2 * 25000000
+	init_timer(1, 0.08 * 25000000);    // 2 * 25000000
 	enable_timer(1);
 }
 
@@ -635,8 +638,10 @@ void confirmMove(void) {
 			break;
 		
 		case 2:
-			if (checkWall())			// check if available wall
-				pg[turn].walls--;			
+			if (checkWall()) {			// check if available wall
+				pg[turn].walls--;	
+				if (pg[turn].choise == NPC) drawWall(listOfWalls[n_walls-1]);
+			}				
 			else {
 				sendAlert("Cannot insert a wall here", (240-8*25)/2);
 				return;
@@ -939,20 +944,22 @@ int canGoThere(coordinate *v, int y, int x) {
 }
 
 void searchPreceding(char mat[][7], int *x, int *y) {
-	int i, j, found = 1;
+	int i, j, a, b, found = 1;
 	coordinate ava[8];
 	player p_tmp;
 	
 	while (mat[*x][*y] != 2 && found) {
 		found = 0;
-		p_tmp.f.r = *x;
-		p_tmp.f.c = *y;
-		getAvailableMoves(ava, p_tmp);
+		a = *x;
+		b = *y;
 		for (i=*x-2; i<=*x+2 && !found; i++) {
 			if (i <= 0 || i >= 6) continue;
 			for (j=*y-2; j<=*y+2 && !found; j++) {
 				if (j < 0 || j > 6) continue;
-				if (mat[*x][*y] == mat[i][j]+1 && canGoThere(ava, i, j)) {
+				p_tmp.f.r = i;
+				p_tmp.f.c = j;
+				getAvailableMoves(ava, p_tmp);
+				if (mat[*x][*y] == mat[i][j]+1 && canGoThere(ava, a, b)) {
 					*x = i;
 					*y = j;
 					found = 1;
@@ -972,7 +979,7 @@ int searchShortestPath(player p, int winVal, int conclude) {
 	
 	mat[p.f.r][p.f.c] = 1;
 		
-	while (entered) { 
+  while (entered) { 
 		entered = 0;
 		for (i=0; i<7; i++) {
 			for (j=0; j<7; j++) {
@@ -1009,22 +1016,25 @@ int searchShortestPath(player p, int winVal, int conclude) {
 	else if (i>p.f.r && j==p.f.c) d_tmp = d_down;
 	else if (i>p.f.r && j>p.f.c) d_tmp = d_downright;
 		
-	if (conclude) movePlayer(d_tmp);
+	if (conclude) {
+		getAvailableMoves(available, p);
+		movePlayer(d_tmp);
+	}
 		
 	return min;
 }
 
-int calcWallChanger(void) {
-	int a, b;
-	a = searchShortestPath(pg[0], 6, 0);
-	b = searchShortestPath(pg[1], 0, 0);
-	if (turn == 0) return b-2*a;
-	else return a-2*b;
+int calcWallChanger(player p, int winVal) {
+	return searchShortestPath(p, winVal, 0);
 }
 
 int tryInsertWall(void) {
 	int i, j, max = -1, value;
 	wall w_max;
+	int b0, b1, a0, a1;
+	
+	b0 = calcWallChanger(pg[0], 6);
+	b1 = calcWallChanger(pg[1], 0);
 	
 	for (i=1; i<7; i++) {
 		for (j=1; j<7; j++) {
@@ -1032,7 +1042,13 @@ int tryInsertWall(void) {
 			tmp.c.c = j;
 			tmp.o = horizontal;
 			if (checkWall()) {
-				value = calcWallChanger();
+				// TODO
+				a0 = calcWallChanger(pg[0], 6);
+				a1 = calcWallChanger(pg[1], 0);
+				if (turn == 0)
+					value = 6*(a1-b1)-7*(a0-b0);
+				else
+					value = 6*(a0-b0)-7*(a1-b1);
 				n_walls--;
 				if (max < value) {
 					max = value;
@@ -1042,7 +1058,11 @@ int tryInsertWall(void) {
 			}
 			tmp.o = vertical;
 			if (checkWall()) {
-				value = calcWallChanger();
+				//TODO
+				if (turn == 0)
+					value = 6*(a1-b1)-7*(a0-b0);
+				else
+					value = 6*(a0-b0)-7*(a1-b1);
 				n_walls--;
 				if (max < value) {
 					max = value;
@@ -1054,7 +1074,8 @@ int tryInsertWall(void) {
 	}
 	
 	if (done == 2) {
-		listOfWalls[n_walls++] = w_max;
+		mode = 1;
+		tmp = w_max;
 		confirmMove();
 		return 1;
 	}
@@ -1064,17 +1085,17 @@ int tryInsertWall(void) {
 
 void moveNPC(void) {	
 	if (turn == 0) {
-		if (4-pg[0].f.r >= pg[1].f.r || (6-pg[0].f.r >= pg[1].f.r && pg[1].f.r<3 && tryUp(pg[1]) != -1 && tryDown(pg[0]) == -1))
+		if (searchShortestPath(pg[0], 6, 0) > searchShortestPath(pg[1], 0, 0))
 		 if (pg[0].walls>0 && tryInsertWall()) 
 			 return;
-		searchShortestPath(pg[turn], 6, 1);
+		searchShortestPath(pg[0], 6, 1);
 	}
 	else {
- 		if (8-pg[0].f.r <= pg[1].f.r || (6-pg[0].f.r <= pg[1].f.r && pg[0].f.r>3 && tryUp(pg[1]) == -1 && tryDown(pg[0]) != -1))
+ 		if (searchShortestPath(pg[0], 6, 0) < searchShortestPath(pg[1], 0, 0))
 		 if (pg[1].walls>0 && tryInsertWall()) 
 			 return;
 		 
-		searchShortestPath(pg[turn], 0, 1);
+ 		searchShortestPath(pg[1], 0, 1);
 	}
 	
 	confirmMove();

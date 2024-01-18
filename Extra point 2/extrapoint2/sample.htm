@@ -3,9 +3,9 @@
 <title>Static Call Graph - [.\sample.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\sample.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Wed Jan 17 17:11:09 2024
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu Jan 18 18:10:14 2024
 <BR><P>
-<H3>Maximum Stack Usage =        532 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =        572 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
 CAN_IRQHandler &rArr; updateGame &rArr; changeTurn &rArr; moveNPC &rArr; tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 <P>
@@ -28,7 +28,7 @@ Mutually Recursive functions
  <LI><a href="#[b]">PendSV_Handler</a>&nbsp;&nbsp;&nbsp;&rArr;&nbsp;&nbsp;&nbsp;<a href="#[b]">PendSV_Handler</a><BR>
  <LI><a href="#[c]">SysTick_Handler</a>&nbsp;&nbsp;&nbsp;&rArr;&nbsp;&nbsp;&nbsp;<a href="#[c]">SysTick_Handler</a><BR>
  <LI><a href="#[23]">ADC_IRQHandler</a>&nbsp;&nbsp;&nbsp;&rArr;&nbsp;&nbsp;&nbsp;<a href="#[23]">ADC_IRQHandler</a><BR>
- <LI><a href="#[7c]">confirmMove</a>&nbsp;&nbsp;&nbsp;&rArr;&nbsp;&nbsp;&nbsp;<a href="#[90]">changeTurn</a><BR>
+ <LI><a href="#[7c]">confirmMove</a>&nbsp;&nbsp;&nbsp;&rArr;&nbsp;&nbsp;&nbsp;<a href="#[91]">changeTurn</a><BR>
 </UL>
 <P>
 <H3>
@@ -536,7 +536,7 @@ Global Symbols
 <P><STRONG><a name="[de]"></a>PINS_readGPIOvalue</STRONG> (Thumb, 74 bytes, Stack size 8 bytes, pinconnections.o(.text), UNUSED)
 
 <P><STRONG><a name="[e]"></a>TIMER0_IRQHandler</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, irq_timer.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 500 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 540 + Unknown Stack Size
 <LI>Call Chain = TIMER0_IRQHandler &rArr; setTimerActing &rArr; changeTurn &rArr; moveNPC &rArr; tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;setTimerActing
@@ -562,21 +562,21 @@ Global Symbols
 <P><STRONG><a name="[88]"></a>enable_timer</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, lib_timer.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;startGame
 <LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAlert
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
 </UL>
 
 <P><STRONG><a name="[61]"></a>disable_timer</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, lib_timer.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMER1_IRQHandler
 <LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT0button_handler
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWin
 </UL>
 
 <P><STRONG><a name="[62]"></a>reset_timer</STRONG> (Thumb, 66 bytes, Stack size 0 bytes, lib_timer.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMER1_IRQHandler
 <LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT0button_handler
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWin
 </UL>
 
@@ -608,7 +608,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuOpposite
 <LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawInitPage
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWinPage
 <LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;launchField
 </UL>
@@ -657,11 +657,11 @@ Global Symbols
 <LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawPlayingInfo
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
 <LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawInitPage
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteWall
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWinPage
 <LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawAvailable
 </UL>
@@ -699,7 +699,7 @@ Global Symbols
 <LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;setTimerActing
 <LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawPlayingInfo
 <LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawInitPage
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWinPage
 <LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;launchField
 </UL>
@@ -744,10 +744,10 @@ Global Symbols
 <LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;createField
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteWall
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 <LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawAvailable
 </UL>
 
@@ -757,10 +757,10 @@ Global Symbols
 <LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;createField
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteWall
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 <LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawAvailable
 </UL>
 
@@ -827,18 +827,18 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
 </UL>
 
-<P><STRONG><a name="[85]"></a>getAvailableMoves</STRONG> (Thumb, 810 bytes, Stack size 72 bytes, game.o(.text))
+<P><STRONG><a name="[85]"></a>getAvailableMoves</STRONG> (Thumb, 828 bytes, Stack size 72 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkGoinCrashOnWall
 </UL>
 <BR>[Called By]<UL><LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryRight
 <LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryLeft
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryUp
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryDown
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryDown
+<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryUp
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchShortestPath
 <LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchPreceding
-<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkFlooding
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkFlooding
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvaSquares
 </UL>
 
@@ -850,10 +850,10 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;startGame
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
 </UL>
 
-<P><STRONG><a name="[7b]"></a>startGame</STRONG> (Thumb, 362 bytes, Stack size 24 bytes, game.o(.text))
+<P><STRONG><a name="[7b]"></a>startGame</STRONG> (Thumb, 372 bytes, Stack size 24 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 232 + Unknown Stack Size
 <LI>Call Chain = startGame &rArr; launchField &rArr; createField &rArr; LCD_DrawSquare &rArr; LCD_DrawLine &rArr; LCD_SetPoint &rArr; LCD_SetCursor
 </UL>
@@ -868,7 +868,7 @@ Global Symbols
 <LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;launchField
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RIT_IRQHandler
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
 </UL>
 
 <P><STRONG><a name="[89]"></a>drawWinPage</STRONG> (Thumb, 262 bytes, Stack size 32 bytes, game.o(.text))
@@ -892,7 +892,7 @@ Global Symbols
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWinPage
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
 </UL>
 
 <P><STRONG><a name="[7a]"></a>sendMsg</STRONG> (Thumb, 140 bytes, Stack size 24 bytes, game.o(.text))
@@ -916,42 +916,55 @@ Global Symbols
 <LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
 <LI><a href="#[2a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RIT_IRQHandler
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
 </UL>
 
-<P><STRONG><a name="[8d]"></a>euclideanDistance</STRONG> (Thumb, 30 bytes, Stack size 20 bytes, game.o(.text))
+<P><STRONG><a name="[8c]"></a>drawWall</STRONG> (Thumb, 104 bytes, Stack size 32 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 160<LI>Call Chain = drawWall &rArr; LCD_DrawSquare &rArr; LCD_DrawLine &rArr; LCD_SetPoint &rArr; LCD_SetCursor
+</UL>
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareRow
+<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareCol
+<LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
+</UL>
+<BR>[Called By]<UL><LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;movePlayer
+<LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
+<LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT2button_handler
+<LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+</UL>
+
+<P><STRONG><a name="[8e]"></a>euclideanDistance</STRONG> (Thumb, 30 bytes, Stack size 20 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = euclideanDistance
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkCrosses
+<BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkCrosses
 </UL>
 
-<P><STRONG><a name="[8c]"></a>checkCrosses</STRONG> (Thumb, 242 bytes, Stack size 12 bytes, game.o(.text))
+<P><STRONG><a name="[8d]"></a>checkCrosses</STRONG> (Thumb, 242 bytes, Stack size 12 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = checkCrosses &rArr; euclideanDistance
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;euclideanDistance
+<BR>[Calls]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;euclideanDistance
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
+<BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
 </UL>
 
-<P><STRONG><a name="[8e]"></a>checkFlooding</STRONG> (Thumb, 286 bytes, Stack size 272 bytes, game.o(.text))
+<P><STRONG><a name="[8f]"></a>checkFlooding</STRONG> (Thumb, 386 bytes, Stack size 272 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 364<LI>Call Chain = checkFlooding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
+<BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
 </UL>
 
-<P><STRONG><a name="[8f]"></a>checkWall</STRONG> (Thumb, 212 bytes, Stack size 16 bytes, game.o(.text))
+<P><STRONG><a name="[90]"></a>checkWall</STRONG> (Thumb, 114 bytes, Stack size 16 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 380<LI>Call Chain = checkWall &rArr; checkFlooding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkFlooding
-<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkCrosses
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkFlooding
+<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkCrosses
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryInsertWall
 </UL>
 
-<P><STRONG><a name="[7c]"></a>confirmMove</STRONG> (Thumb, 392 bytes, Stack size 24 bytes, game.o(.text))
+<P><STRONG><a name="[7c]"></a>confirmMove</STRONG> (Thumb, 432 bytes, Stack size 24 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 404 + Unknown Stack Size
  + In Cycle
 <LI>Call Chain = confirmMove &rArr;  changeTurn (Cycle)
@@ -961,26 +974,14 @@ Global Symbols
 <LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareRow
 <LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareCol
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
-<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWin
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RIT_IRQHandler
-<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
+<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryInsertWall
-</UL>
-
-<P><STRONG><a name="[91]"></a>drawWall</STRONG> (Thumb, 104 bytes, Stack size 32 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 160<LI>Call Chain = drawWall &rArr; LCD_DrawSquare &rArr; LCD_DrawLine &rArr; LCD_SetPoint &rArr; LCD_SetCursor
-</UL>
-<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareRow
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareCol
-<LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
-</UL>
-<BR>[Called By]<UL><LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;movePlayer
-<LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT2button_handler
-<LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
 </UL>
 
 <P><STRONG><a name="[92]"></a>deleteWall</STRONG> (Thumb, 112 bytes, Stack size 32 bytes, game.o(.text))
@@ -996,7 +997,7 @@ Global Symbols
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
 </UL>
 
-<P><STRONG><a name="[7d]"></a>movePlayer</STRONG> (Thumb, 2876 bytes, Stack size 32 bytes, game.o(.text))
+<P><STRONG><a name="[7d]"></a>movePlayer</STRONG> (Thumb, 2886 bytes, Stack size 32 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 192<LI>Call Chain = movePlayer &rArr; deleteWall &rArr; LCD_DrawSquare &rArr; LCD_DrawLine &rArr; LCD_SetPoint &rArr; LCD_SetCursor
 </UL>
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAlert
@@ -1004,7 +1005,7 @@ Global Symbols
 <LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareCol
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteWall
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RIT_IRQHandler
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchShortestPath
@@ -1016,8 +1017,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchPreceding
 </UL>
 
-<P><STRONG><a name="[93]"></a>searchPreceding</STRONG> (Thumb, 186 bytes, Stack size 112 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 204<LI>Call Chain = searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
+<P><STRONG><a name="[93]"></a>searchPreceding</STRONG> (Thumb, 190 bytes, Stack size 120 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;canGoThere
 <LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
@@ -1025,83 +1026,64 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchShortestPath
 </UL>
 
-<P><STRONG><a name="[95]"></a>searchShortestPath</STRONG> (Thumb, 446 bytes, Stack size 192 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 396<LI>Call Chain = searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
+<P><STRONG><a name="[95]"></a>searchShortestPath</STRONG> (Thumb, 524 bytes, Stack size 192 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 404<LI>Call Chain = searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;movePlayer
 <LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 <LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchPreceding
 <LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
 </UL>
-<BR>[Called By]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
+<BR>[Called By]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcWallChanger
 </UL>
 
-<P><STRONG><a name="[97]"></a>calcWallChanger</STRONG> (Thumb, 126 bytes, Stack size 24 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 420<LI>Call Chain = calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
+<P><STRONG><a name="[97]"></a>calcWallChanger</STRONG> (Thumb, 24 bytes, Stack size 32 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 436<LI>Call Chain = calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchShortestPath
 </UL>
 <BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryInsertWall
 </UL>
 
-<P><STRONG><a name="[98]"></a>tryInsertWall</STRONG> (Thumb, 176 bytes, Stack size 32 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 452 + Unknown Stack Size
+<P><STRONG><a name="[98]"></a>tryInsertWall</STRONG> (Thumb, 320 bytes, Stack size 56 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 492 + Unknown Stack Size
 <LI>Call Chain = tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcWallChanger
-<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
+<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWall
 </UL>
-<BR>[Called By]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
-</UL>
-
-<P><STRONG><a name="[99]"></a>tryDown</STRONG> (Thumb, 72 bytes, Stack size 28 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = tryDown &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
-</UL>
-<BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
-</UL>
-<BR>[Called By]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
+<BR>[Called By]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
 </UL>
 
-<P><STRONG><a name="[9a]"></a>tryUp</STRONG> (Thumb, 72 bytes, Stack size 28 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = tryUp &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
-</UL>
-<BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
-</UL>
-<BR>[Called By]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
-</UL>
-
-<P><STRONG><a name="[9b]"></a>moveNPC</STRONG> (Thumb, 236 bytes, Stack size 16 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 468 + Unknown Stack Size
+<P><STRONG><a name="[99]"></a>moveNPC</STRONG> (Thumb, 160 bytes, Stack size 16 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 508 + Unknown Stack Size
 <LI>Call Chain = moveNPC &rArr; tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryUp
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryDown
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;tryInsertWall
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;searchShortestPath
 </UL>
-<BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
 </UL>
 
-<P><STRONG><a name="[90]"></a>changeTurn</STRONG> (Thumb, 188 bytes, Stack size 8 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 476 + Unknown Stack Size
+<P><STRONG><a name="[91]"></a>changeTurn</STRONG> (Thumb, 164 bytes, Stack size 8 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 516 + Unknown Stack Size
 <LI>Call Chain = changeTurn &rArr; moveNPC &rArr; tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
-<BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAlert
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enable_timer
+<BR>[Calls]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enable_timer
 <LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_timer
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;disable_timer
-<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
+<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;moveNPC
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvaSquares
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;confirmMove
 <LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;setTimerActing
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
 </UL>
 
-<P><STRONG><a name="[9c]"></a>deleteAvaSquares</STRONG> (Thumb, 68 bytes, Stack size 24 bytes, game.o(.text))
+<P><STRONG><a name="[9a]"></a>deleteAvaSquares</STRONG> (Thumb, 68 bytes, Stack size 24 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 152<LI>Call Chain = deleteAvaSquares &rArr; LCD_DrawSquare &rArr; LCD_DrawLine &rArr; LCD_SetPoint &rArr; LCD_SetCursor
 </UL>
 <BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareRow
@@ -1112,22 +1094,22 @@ Global Symbols
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INT1button_handler
 </UL>
 
-<P><STRONG><a name="[60]"></a>setTimerActing</STRONG> (Thumb, 352 bytes, Stack size 16 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 492 + Unknown Stack Size
+<P><STRONG><a name="[60]"></a>setTimerActing</STRONG> (Thumb, 246 bytes, Stack size 16 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 532 + Unknown Stack Size
 <LI>Call Chain = setTimerActing &rArr; changeTurn &rArr; moveNPC &rArr; tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendMsg
 <LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GUI_Text
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
 <LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteWall
 </UL>
 <BR>[Called By]<UL><LI><a href="#[e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMER0_IRQHandler
 </UL>
 
-<P><STRONG><a name="[4f]"></a>drawInitPage</STRONG> (Thumb, 132 bytes, Stack size 16 bytes, game.o(.text))
+<P><STRONG><a name="[4f]"></a>drawInitPage</STRONG> (Thumb, 236 bytes, Stack size 16 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 152<LI>Call Chain = drawInitPage &rArr; GUI_Text &rArr; PutChar &rArr; LCD_SetPoint &rArr; LCD_SetCursor
 </UL>
 <BR>[Calls]<UL><LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GUI_Text
@@ -1142,21 +1124,21 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_timer
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;disable_timer
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawMenuBoard
 </UL>
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;myINT0handler
 </UL>
 
-<P><STRONG><a name="[55]"></a>INT1button_handler</STRONG> (Thumb, 182 bytes, Stack size 24 bytes, game.o(.text))
+<P><STRONG><a name="[55]"></a>INT1button_handler</STRONG> (Thumb, 184 bytes, Stack size 24 bytes, game.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 184<LI>Call Chain = INT1button_handler &rArr; deleteWall &rArr; LCD_DrawSquare &rArr; LCD_DrawLine &rArr; LCD_SetPoint &rArr; LCD_SetCursor
 </UL>
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAlert
 <LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareRow
 <LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calcSquareCol
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
+<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteAvaSquares
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteWall
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvaSquares
 </UL>
 <BR>[Called By]<UL><LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;myKEY1handler
@@ -1166,7 +1148,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 168<LI>Call Chain = INT2button_handler &rArr; deleteWall &rArr; LCD_DrawSquare &rArr; LCD_DrawLine &rArr; LCD_SetPoint &rArr; LCD_SetCursor
 </UL>
 <BR>[Calls]<UL><LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;deleteWall
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 </UL>
 <BR>[Called By]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;myKEY2handler
 </UL>
@@ -1175,8 +1157,8 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
 </UL>
 
-<P><STRONG><a name="[9e]"></a>updateGame</STRONG> (Thumb, 470 bytes, Stack size 48 bytes, game.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 524 + Unknown Stack Size
+<P><STRONG><a name="[9c]"></a>updateGame</STRONG> (Thumb, 470 bytes, Stack size 48 bytes, game.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 564 + Unknown Stack Size
 <LI>Call Chain = updateGame &rArr; changeTurn &rArr; moveNPC &rArr; tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;startGame
@@ -1186,14 +1168,22 @@ Global Symbols
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_DrawSquare
 <LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enable_timer
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CAN_wrMsg
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;changeTurn
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;drawWall
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;checkWin
 </UL>
 <BR>[Called By]<UL><LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CAN_IRQHandler
 </UL>
 
-<P><STRONG><a name="[9f]"></a>tryLeft</STRONG> (Thumb, 204 bytes, Stack size 28 bytes, game.o(.text), UNUSED)
+<P><STRONG><a name="[9d]"></a>tryUp</STRONG> (Thumb, 72 bytes, Stack size 28 bytes, game.o(.text), UNUSED)
+<BR><BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
+</UL>
+
+<P><STRONG><a name="[9e]"></a>tryDown</STRONG> (Thumb, 198 bytes, Stack size 28 bytes, game.o(.text), UNUSED)
+<BR><BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
+</UL>
+
+<P><STRONG><a name="[9f]"></a>tryLeft</STRONG> (Thumb, 76 bytes, Stack size 28 bytes, game.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
 </UL>
 
@@ -1201,7 +1191,7 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getAvailableMoves
 </UL>
 
-<P><STRONG><a name="[9d]"></a>drawMenuBoard</STRONG> (Thumb, 154 bytes, Stack size 16 bytes, menu.o(.text))
+<P><STRONG><a name="[9b]"></a>drawMenuBoard</STRONG> (Thumb, 154 bytes, Stack size 16 bytes, menu.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 152<LI>Call Chain = drawMenuBoard &rArr; GUI_Text &rArr; PutChar &rArr; LCD_SetPoint &rArr; LCD_SetCursor
 </UL>
 <BR>[Calls]<UL><LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GUI_Text
@@ -1219,7 +1209,7 @@ Global Symbols
 <LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_Clear
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RIT_IRQHandler
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
 </UL>
 
 <P><STRONG><a name="[80]"></a>chooseSingle</STRONG> (Thumb, 90 bytes, Stack size 16 bytes, menu.o(.text))
@@ -1259,11 +1249,11 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[26]"></a>CAN_IRQHandler</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, irq_can.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 532 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 572 + Unknown Stack Size
 <LI>Call Chain = CAN_IRQHandler &rArr; updateGame &rArr; changeTurn &rArr; moveNPC &rArr; tryInsertWall &rArr; calcWallChanger &rArr; searchShortestPath &rArr; searchPreceding &rArr; getAvailableMoves &rArr; checkGoinCrashOnWall
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CAN_rdMsg
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_lpc17xx.o(RESET)
 </UL>
@@ -1288,7 +1278,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = CAN_wrMsg
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendMsg
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateGame
 </UL>
 
 <P><STRONG><a name="[a1]"></a>CAN_rdMsg</STRONG> (Thumb, 56 bytes, Stack size 12 bytes, lib_can.o(.text))
