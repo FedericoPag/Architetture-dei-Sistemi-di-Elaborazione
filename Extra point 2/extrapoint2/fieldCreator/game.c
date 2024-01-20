@@ -15,9 +15,9 @@
 ********************************************************************************************************/
 
 #include "game.h"
-					 
+/*					 
 #define DEBUG_MODE
-
+*/
 /* graphic constants */
 const uint16_t x0 = 6;
 const uint16_t y0 = 25;										
@@ -137,9 +137,11 @@ void startGame(void) {
 	playing = 1;
 	
 	// Count-Down
-	init_timer(0, 0.08 * 25000000);    // It has to be changed to 1*25000000
-	if (boardChoise==single || (boardChoise==two && turn==myPlayerID))
+	init_timer(0, 1 * 25000000);    // It has to be changed to 1*25000000
+	if (boardChoise==single || (boardChoise==two && turn==myPlayerID && pg[turn].choise==human))
 		enable_timer(0);
+	else if (boardChoise == two && turn==myPlayerID && pg[turn].choise==NPC)
+		moveNPC();
 }
 	
 void changeTurn (void) {
@@ -437,7 +439,7 @@ void drawPlayingInfo(void) {
 void sendAlert(char *tmp, int init) {
 	alert = 1;
 	GUI_Text(init, 282, (uint8_t *) tmp, color1, color2);
-	init_timer(1, 0.08 * 25000000);    // 2 * 25000000
+	init_timer(1, 2 * 25000000);    // 2 * 25000000
 	enable_timer(1);
 }
 
@@ -793,31 +795,31 @@ int checkCrosses(int i) {
 }
 
 void sendMsg(void) {
-	CAN_msg CAN_TxMsg;
+	CAN_msg msg;
 	
 	if (status == numBoard) {
-		CAN_TxMsg.id = 0;
-		CAN_TxMsg.len = 1;
-		CAN_TxMsg.format = 0;
-		CAN_TxMsg.type = 0;
+		msg.id = 0;
+		msg.len = 1;
+		msg.format = 0;
+		msg.type = 0;
 	}
 	
 	else if (status == chooseOpposite) {
-		CAN_TxMsg.id = myPlayerID;
-		CAN_TxMsg.len = 1;
-		CAN_TxMsg.format = 0;
-		CAN_TxMsg.type = 0;
+		msg.id = myPlayerID;
+		msg.len = 1;
+		msg.format = 0;
+		msg.type = 0;
 	}
 	
 	else if (status == gameField && !received) {
-			CAN_TxMsg.id = myPlayerID;
-			CAN_TxMsg.len = 1;
-			CAN_TxMsg.format = 0;
-			CAN_TxMsg.type = 0;
+			msg.id = myPlayerID;
+			msg.len = 1;
+			msg.format = 0;
+			msg.type = 0;
 	}
 	else {
-			CAN_TxMsg.id = myPlayerID;
-			*(uint32_t *) &CAN_TxMsg.data[0] = history;
+			msg.id = myPlayerID;
+			*(uint32_t *) &msg.data[0] = history;
 		/*
 			CAN_TxMsg.data[0] = history & 0xFF;										// X
 			CAN_TxMsg.data[1] = (history >> 8) & 0xFF;						// Y
@@ -825,12 +827,12 @@ void sendMsg(void) {
 			CAN_TxMsg.data[3] = (history >> 20) & 0xF;						// Move/Wall
 			CAN_TxMsg.data[4] = (history >> 24) & 0xFF; 					// PlayerID
 		*/
-			CAN_TxMsg.len = 4;
-			CAN_TxMsg.format = 0;
-			CAN_TxMsg.type = 0;
+			msg.len = 4;
+			msg.format = 0;
+			msg.type = 0;
 	}
 	
-	CAN_wrMsg(1, &CAN_TxMsg);
+	CAN_wrMsg(1, &msg);
 }
 
 void updateGame(CAN_msg msg) {
@@ -844,12 +846,12 @@ void updateGame(CAN_msg msg) {
 			myPlayerID = 1;
 			status = chooseOpposite;
 			gamerChoise = g_none;
-			CAN_TxMsg.id = 1;
-			CAN_TxMsg.data[0] = 1;
-			CAN_TxMsg.len = 1;
-			CAN_TxMsg.format = 0;
-			CAN_TxMsg.type = 0;
-			CAN_wrMsg(1, &CAN_TxMsg);
+			msg.id = 1;
+			msg.data[0] = 1;
+			msg.len = 1;
+			msg.format = 0;
+			msg.type = 0;
+			CAN_wrMsg(1, &msg);
 		}
 		else {
 			status = chooseOpposite;
@@ -973,13 +975,13 @@ int searchShortestPath(player p, int winVal, int conclude) {
 	char mat[7][7] = {0};
 	coordinate ava[8];
 	player p_tmp;
-	int i, j, v, entered=1, min = 90;
+	int i, j, v, entered=1, min = 100;
 	direction d_tmp;
-	
-	
+
+
 	mat[p.f.r][p.f.c] = 1;
 		
-  while (entered) { 
+ 	 while (entered) { 
 		entered = 0;
 		for (i=0; i<7; i++) {
 			for (j=0; j<7; j++) {
@@ -1029,10 +1031,11 @@ int calcWallChanger(player p, int winVal) {
 }
 
 int tryInsertWall(void) {
-	int i, j, max = -1, value;
+	int i, j, max = -1, value=0;
 	wall w_max;
 	int b0, b1, a0, a1;
 	
+	done = 0;
 	b0 = calcWallChanger(pg[0], 6);
 	b1 = calcWallChanger(pg[1], 0);
 	
@@ -1042,7 +1045,6 @@ int tryInsertWall(void) {
 			tmp.c.c = j;
 			tmp.o = horizontal;
 			if (checkWall()) {
-				// TODO
 				a0 = calcWallChanger(pg[0], 6);
 				a1 = calcWallChanger(pg[1], 0);
 				if (turn == 0)
@@ -1058,7 +1060,6 @@ int tryInsertWall(void) {
 			}
 			tmp.o = vertical;
 			if (checkWall()) {
-				//TODO
 				if (turn == 0)
 					value = 6*(a1-b1)-7*(a0-b0);
 				else

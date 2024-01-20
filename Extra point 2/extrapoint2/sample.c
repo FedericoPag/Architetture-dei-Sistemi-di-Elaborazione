@@ -43,7 +43,7 @@ int main(void)
 	
   LCD_Initialization();
 	
-	init_RIT(0.008 * 25000000);									/* 50ms = 0x004C4B40*/
+	init_RIT(0.05 * 25000000);									/* 50ms = 0x004C4B40*/
 	enable_RIT();
 	joystick_init();
 	CAN_Init();

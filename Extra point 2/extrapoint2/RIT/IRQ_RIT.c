@@ -85,10 +85,14 @@ void RIT_IRQHandler (void)
 								sendMsg();
 								if (received) startGame();
 							}
-							 else startGame();
+							else startGame();
 							break;
 						case NPC:
-							if (boardChoise == two) sendMsg();
+							if (boardChoise == two) {
+								sent = 1;
+								sendMsg();
+								if (received) startGame();
+							}
 							else startGame();
 							break;
 						default:
